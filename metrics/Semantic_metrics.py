@@ -102,7 +102,6 @@ def Semantic_diversity(wkdir, subdir, num_sample, device):
         record["mse_score"].append(mse_score)
         record["lpips_score"].append(lpips_score)
         record["difference_score"].append(difference_score)
-        # if sum(record["mse_score"])/len(record["mse_score"])>0.0346:break
     lpips_score = sum(record["lpips_score"])/len(record["lpips_score"])
     difference_score = sum(record["difference_score"])/len(record["difference_score"])
     mse_score = sum(record["mse_score"])/len(record["mse_score"])
@@ -155,13 +154,13 @@ def Semantic_clarity(wkdir, subdir, device):
     clarity_score = sum(pred_list)/len(pred_list)
     print(f"Semantic_Clarity_score: {clarity_score:.3f} \n")
     with open(f"{cur_dir}/evaluation.txt", "a") as f:
-        # 在文件末尾追加写入文本内容
+      
         f.write(f"Semantic_Clarity_score: {clarity_score:.3f} \n")
 
 if __name__ == "__main__":
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     num_sample = 10
-    file = "XXXXX/1"
+    file = "XXXXX/1"#####Your own test path
     sub_dir = 'img'
     Semantic_clarity(file, sub_dir, device)
     Semantic_diversity(file, sub_dir, num_sample, device)
